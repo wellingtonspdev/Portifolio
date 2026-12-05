@@ -19,6 +19,7 @@ export type Project = {
     demo?: string;
     github?: string;
     article?: string;
+    evidence?: string;
   };
   inDevelopment?: boolean;
 };
@@ -58,6 +59,57 @@ function preview(name: string) {
 
 export const projectsData: Project[] = [
   {
+    id: "vice-cut-ai",
+    title: "VICE CUT AI",
+    subtitle: "IA aplicada a um pipeline de vídeo",
+    description: "Adaptação do PeakCut: roteamento de modelos por tarefa para análise de transcrições, seleção de trechos e apoio à geração de miniaturas.",
+    problem: "Análise editorial, ajustes de legendas e visão têm necessidades diferentes.",
+    solution: "Implementei roteamento de modelos por finalidade no OpenRouter e testes para verificar a ordem de preferência e a compatibilidade com entradas visuais.",
+    icon: "Cpu",
+    badges: [
+      { text: "Python", colorClass: "border-cyan-800 text-cyan-300" },
+      { text: "OpenRouter", colorClass: "border-indigo-800 text-indigo-300" },
+      { text: "LLMs", colorClass: "border-emerald-800 text-emerald-300" }
+    ],
+    links: {
+      github: "https://github.com/wellingtonspdev/WSP_CUT",
+      evidence: "https://github.com/wellingtonspdev/WSP_CUT/commit/74cc65be8bd7fd3424031d152b7c024167a905f0"
+    }
+  },
+  {
+    id: "smart-barber",
+    title: "Smart Barber",
+    subtitle: "Regras de agendamento e testes de API",
+    description: "Corrigi a API para excluir agendamentos cancelados das listas e dos totais padrão, sem apagar os registros, e acrescentei um teste de regressão.",
+    problem: "Reservas canceladas apareciam nos totais e consultas padrão.",
+    solution: "Ajustei os filtros no repositório Drizzle e no equivalente em memória, preservando consultas por status explícito.",
+    icon: "LayoutDashboard",
+    badges: [
+      { text: "Node.js / TypeScript", colorClass: "border-cyan-800 text-cyan-300" },
+      { text: "Drizzle / PostgreSQL", colorClass: "border-indigo-800 text-indigo-300" },
+      { text: "REST API", colorClass: "border-emerald-800 text-emerald-300" }
+    ],
+    links: {
+      github: "https://github.com/Proj-Smart-Barber/api",
+      evidence: "https://github.com/Proj-Smart-Barber/api/commit/621266bd4d8fad1f2d5b6847cf2ba46fbecbf4e2"
+    }
+  },
+  {
+    id: "wsp-finance",
+    title: "WSP Finance",
+    subtitle: "Projeto autoral de gestão financeira",
+    description: "Projeto 100% autoral em desenvolvimento, do qual sou o único desenvolvedor, para apoiar organização financeira, automação de rotinas e comunicação com a contabilidade de pequenos negócios.",
+    problem: "Rotinas financeiras e operacionais dependem de informações organizadas, regras consistentes e controle de acesso para que a tomada de decisão seja segura e rastreável.",
+    solution: "Desenvolvo backend e frontend com Node.js, TypeScript, Express, Prisma, PostgreSQL e React, aplicando APIs REST, testes e integração com Telegram de forma incremental. Todo o sistema — modelagem, APIs, dashboard e automações — é construído e mantido por mim.",
+    icon: "Database",
+    badges: [
+      { text: "Node.js / TypeScript", colorClass: "border-emerald-800 text-emerald-300" },
+      { text: "Express / Prisma / PostgreSQL", colorClass: "border-blue-800 text-blue-300" }
+    ],
+    links: { github: "https://github.com/wellingtonspdev/WSP-Finance" },
+    inDevelopment: true,
+  },
+  {
     id: "portfolio-profissional",
     title: "Portfólio Profissional",
     subtitle: "Projeto autoral de apresentação técnica e carreira",
@@ -78,16 +130,16 @@ export const projectsData: Project[] = [
     id: "reserva-laboratorios-fatec",
     title: "Reserva de Laboratórios FATEC",
     subtitle: "Modernização de sistema legado em PHP",
-    description: "Atuei de forma end-to-end na análise, planejamento e evolução de um sistema legado de reserva de laboratórios para a FATEC Itaquera, com melhorias em usabilidade, responsividade, identidade visual institucional, documentação de execução e validação da entrega.",
+    description: "Durante o estágio, mapeei o fluxo de reservas, documentei melhorias e ajudei a validar e preparar a versão pública do sistema legado da FATEC Itaquera.",
     problem: "O sistema original funcionava, mas a interface era pouco intuitiva, presa ao desktop e difícil para consultas frequentes de professores, estudantes e administradores. A visualização de disponibilidade, salas, horários e configurações exigia mais esforço do que a rotina da instituição permitia.",
-    solution: "Minha contribuição abrangeu análise técnica de legado, mapeamento de telas e fluxos, planejamento de melhorias, decisões de tecnologia, desenvolvimento frontend, ajustes em PHP/CodeIgniter, banco MySQL, UX/UI, responsividade, Docker, documentação, organização de issues, testes, correções e validação final da entrega. A modernização incremental preservou regras de negócio existentes enquanto reorganizava login, grade de reservas, cards de laboratórios, detalhes de períodos e configurações administrativas.",
+    solution: "A equipe modernizou de forma incremental uma adaptação do ClassroomBookings em PHP e CodeIgniter, sem reescrever as regras de reserva. Colaborei na validação das telas e fluxos e na documentação da entrega.",
     icon: "LayoutDashboard",
     images: [fatecLogin, fatecGrade, fatecConfiguracoes, fatecDetalhe],
     imagePreviews: ['fatecLogin', 'fatecGrade', 'fatecConfiguracoes', 'fatecDetalhe'].map(preview),
     badges: [
       { text: "PHP / CodeIgniter", colorClass: "border-indigo-800 text-indigo-400" },
       { text: "MySQL / Docker", colorClass: "border-blue-800 text-blue-400" },
-      { text: "UX / Responsividade", colorClass: "border-cyan-800 text-cyan-400" }
+      { text: "UX / UI", colorClass: "border-cyan-800 text-cyan-400" }
     ],
     links: {
       github: "https://github.com/wellingtonspdev/reserva-laboratorios-fatec"
@@ -99,13 +151,13 @@ export const projectsData: Project[] = [
     subtitle: "Projeto acadêmico de gestão para estúdios de Pilates",
     description: "Projeto interdisciplinar acadêmico para organizar agenda, alunos, informações financeiras, relatórios e fluxos administrativos de estúdios de Pilates.",
     problem: "A fragmentação administrativa e a dependência de controles manuais geravam gargalos comerciais, risco de overbooking e dificuldade para acompanhar a operação do estúdio.",
-    solution: "Atuei como Tech Lead Acadêmico, Desenvolvedor Full Stack e QA, liderando a equipe no planejamento, divisão de tarefas e decisões técnicas, enquanto desenvolvi ativamente frontend, backend, banco de dados, APIs e integrações. Responsável por testes, documentação, revisão e validação das entregas.",
+    solution: "Como Tech Lead acadêmico, ajudei a organizar as entregas e validar a integração entre Django e React. Usei IA para apoiar a análise e a implementação, com revisão humana e validação dos fluxos.",
     imageUrl: "https://storage.googleapis.com/portfolio-assets-prod-wsp/assets/Define_Pilates/dash_admin.png",
     images: [dpLogo, dpDash, dpAgenda, dpHome, dpMetricas, dpRelatorio2, dpRelatorios],
     imagePreviews: [{ src: dpLogo, srcSet: '' }, ...['dpDash', 'dpAgenda', 'dpHome', 'dpMetricas', 'dpRelatorio2', 'dpRelatorios'].map(preview)],
     icon: "LayoutDashboard",
     badges: [
-      { text: "Tech Lead Acadêmico · Full Stack · QA", colorClass: "border-blue-800 text-blue-400" },
+      { text: "Full Stack / QA", colorClass: "border-blue-800 text-blue-400" },
       { text: "Django / React", colorClass: "border-indigo-800 text-indigo-400" }
     ],
     links: {
@@ -114,28 +166,12 @@ export const projectsData: Project[] = [
     }
   },
   {
-    id: "wsp-finance",
-    title: "WSP Finance",
-    subtitle: "Projeto autoral de gestão financeira",
-    description: "Projeto 100% autoral em desenvolvimento, do qual sou o único desenvolvedor, para apoiar organização financeira, automação de rotinas e comunicação com a contabilidade de pequenos negócios.",
-    problem: "Rotinas financeiras e operacionais dependem de informações organizadas, regras consistentes e controle de acesso para que a tomada de decisão seja segura e rastreável.",
-    solution: "Desenvolvo backend e frontend com Node.js, TypeScript, Express, Prisma, PostgreSQL e React, aplicando APIs REST, testes e integração com Telegram de forma incremental. Todo o sistema — modelagem, APIs, dashboard e automações — é construído e mantido por mim.",
-    icon: "Database",
-    badges: [
-      { text: "Node.js / TypeScript", colorClass: "border-emerald-800 text-emerald-300" },
-      { text: "Express / Prisma / PostgreSQL", colorClass: "border-blue-800 text-blue-300" },
-      { text: "Em evolução", colorClass: "border-indigo-800 text-indigo-300" }
-    ],
-    links: {},
-    inDevelopment: true,
-  },
-  {
     id: "ibdn-plataforma",
     title: "Plataforma Ambiental IBDN",
     subtitle: "Projeto acadêmico de digitalização ambiental",
-    description: "Projeto acadêmico em equipe para apoiar a digitalização de processos ambientais, com autenticação, controle de acesso e organização de fluxos institucionais. Minha atuação foi transversal e full stack ao longo de todo o projeto.",
+    description: "Projeto de equipe para digitalizar processos de certificação ambiental. Contribuí na padronização das interfaces, na integração do frontend e na documentação da demonstração.",
     problem: "Processos manuais e em papel atrasavam a emissão de selos ecológicos e limitavam a transparência das certificações ambientais do Instituto.",
-    solution: "Atuei de forma transversal na plataforma, contribuindo com frontend, backend, banco de dados, integrações, QA, documentação, finalização e preparação da demo — incluindo entregas específicas de interface, como o carrossel com aproximadamente 30 parceiros e patrocinadores. Participou da definição da arquitetura, modelagem de dados, rotas, endpoints, testes funcionais e apresentação institucional.",
+    solution: "A equipe construiu fluxos de autenticação, controle de acesso e solicitação de selos. Trabalhei especificamente na interface, na sua integração com a aplicação e na documentação para quem fosse testar a demonstração.",
     icon: "Leaf",
     images: [
       ibdnLogin,
@@ -148,8 +184,8 @@ export const projectsData: Project[] = [
     ],
     imagePreviews: ['ibdnLogin', 'ibdnDashboard', 'ibdnEmpresas', 'ibdnGerenciarSelos', 'ibdnSolicitacoes', 'ibdnRamos', 'ibdnSolicitarSelo'].map(preview),
     badges: [
-      { text: "Sustentabilidade", colorClass: "border-green-800 text-green-400" },
-      { text: "Full Stack / Python", colorClass: "border-indigo-800 text-indigo-400" }
+      { text: "React", colorClass: "border-green-800 text-green-400" },
+      { text: "Frontend / API", colorClass: "border-indigo-800 text-indigo-400" }
     ],
     links: {
       demo: "https://wellingtonspdev.github.io/IBDN-Demo/",

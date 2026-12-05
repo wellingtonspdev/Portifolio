@@ -18,6 +18,12 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  :where(a, button, summary, input, select, textarea):focus-visible {
+    outline: 2px solid #c7d2fe;
+    outline-offset: 3px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -60,7 +66,7 @@
 }
 .deferred-projects { contain-intrinsic-size: auto 2200px; }
 .anchor-navigation .deferred-section { content-visibility: visible; }
-main section[id] { scroll-margin-top: 96px; }
+
 @media (max-width: 767px) {
   .deferred-section { contain-intrinsic-size: auto 1200px; }
   .deferred-projects { contain-intrinsic-size: auto 4000px; }
@@ -92,7 +98,6 @@ main section[id] { scroll-margin-top: 96px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .space-fallback::before, .space-fallback::after {
-    animation-duration: 160s !important;
-    animation-iteration-count: infinite !important;
+    animation: none !important;
   }
 }

@@ -1,4 +1,6 @@
 export const projectSlugs = [
+  'vice-cut-ai',
+  'smart-barber',
   'portfolio-profissional',
   'reserva-laboratorios-fatec',
   'wsp-finance',
