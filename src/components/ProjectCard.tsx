@@ -1,11 +1,10 @@
-import { useState, useCallback, useEffect, useRef } from 'react'
+import { useState, useCallback, useEffect, useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { ChevronDown, Cpu, Database, Activity, LayoutDashboard, Leaf, Microscope, ExternalLink, Github, ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { Project } from '../data/projects'
 import { clsx } from 'clsx'
 import useEmblaCarousel from 'embla-carousel-react'
-import Autoplay from 'embla-carousel-autoplay'
 import { useLanguage } from '../i18n'
 import { getProjectPath } from '../routing'
 
@@ -67,56 +66,23 @@ const SingleAssetView = ({ src, alt }: { src: string, alt: string }) => {
   );
 };
 
-const MultiAssetCarousel = ({ assets, previews, altTitle, onOpen }: { assets: string[], previews?: Project['imagePreviews'], altTitle: string, onOpen?: (index: number) => void }) => {
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true }, [Autoplay({
-    delay: 4500,
-    playOnInit: false,
-    stopOnInteraction: true,
-    stopOnFocusIn: true,
-    stopOnMouseEnter: true,
-  })])
+const galleryLabels = (english: boolean) => ({
+  previous: english ? 'Previous image' : 'Imagem anterior',
+  next: english ? 'Next image' : 'Próxima imagem',
+  close: english ? 'Close gallery' : 'Fechar galeria',
+  image: (title: string, index: number) => english ? `${title}, image ${index + 1}` : `${title}, imagem ${index + 1}`,
+  position: (name: string, index: number) => english ? `${name}: image ${index + 1}` : `${name}: imagem ${index + 1}`,
+  open: (title: string, index: number) => english ? `Enlarge ${title}, image ${index + 1}` : `Ampliar ${title}, imagem ${index + 1}`,
+  show: (index: number) => english ? `Show image ${index + 1}` : `Mostrar imagem ${index + 1}`,
+})
+
+const MultiAssetCarousel = ({ assets, previews, altTitle, onOpen }: { assets: string[], previews?: Project['imagePreviews'], altTitle: string, onOpen: (index: number) => void }) => {
+  const { lang } = useLanguage()
+  const labels = galleryLabels(lang === 'en')
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true })
   const [selectedIndex, setSelectedIndex] = useState(0)
-  const [isInView, setIsInView] = useState(false)
-  const [isDocumentVisible, setIsDocumentVisible] = useState(true)
   const shouldReduceMotion = useReducedMotion()
-  const carouselContainerRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const carouselContainer = carouselContainerRef.current
-    if (!carouselContainer) return
-
-    if (!('IntersectionObserver' in window)) {
-      setIsInView(true)
-      return
-    }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      setIsInView(entry.isIntersecting)
-    }, { rootMargin: '100px 0px' })
-
-    observer.observe(carouselContainer)
-    return () => observer.disconnect()
-  }, [])
-
-  useEffect(() => {
-    const syncVisibility = () => setIsDocumentVisible(document.visibilityState === 'visible')
-    syncVisibility()
-    document.addEventListener('visibilitychange', syncVisibility)
-    return () => document.removeEventListener('visibilitychange', syncVisibility)
-  }, [])
-
-  useEffect(() => {
-    const autoplay = emblaApi?.plugins().autoplay
-    if (!autoplay) return
-
-    if (shouldReduceMotion || !isInView || !isDocumentVisible) {
-      autoplay.stop()
-    } else {
-      autoplay.play()
-    }
-
-    return () => autoplay.stop()
-  }, [emblaApi, isDocumentVisible, isInView, shouldReduceMotion])
+  const arrowClass = 'absolute top-1/2 z-30 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-slate-950/95 text-white transition-colors hover:bg-indigo-700'
 
   const onSelect = useCallback(() => {
     if (!emblaApi) return
@@ -133,21 +99,21 @@ const MultiAssetCarousel = ({ assets, previews, altTitle, onOpen }: { assets: st
   }, [emblaApi, onSelect])
 
   return (
-    <div ref={carouselContainerRef} className="relative w-full h-full group" style={{ maskImage: 'linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)', WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)' }}>
+    <div className="relative w-full h-full group" role="group" aria-label={lang === 'en' ? `Gallery: ${altTitle}` : `Galeria: ${altTitle}`}>
       <div className="overflow-hidden h-full embla cursor-grab active:cursor-grabbing" ref={emblaRef}>
         <div className="flex h-full embla__container touch-pan-y">
           {assets.map((src, index) => {
             const isLogo = src.includes('Logo_Define_Pilates');
-            
+
             return (
-              <div className={clsx("relative flex-[0_0_100%] min-w-0 h-full embla__slide overflow-hidden flex items-center justify-center", !isLogo && "px-4 pb-10 pt-4")} key={index}>
+              <div className={clsx("relative flex-[0_0_100%] min-w-0 h-full embla__slide overflow-hidden flex items-center justify-center", !isLogo && "px-4 pb-10 pt-4")} key={index} aria-hidden={selectedIndex !== index}>
                 {isLogo && <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-[#0ac2ac] to-[#0d9488] z-0" />}
                 {!isLogo && <div aria-hidden="true" className="pointer-events-none absolute inset-0 scale-[1.3] bg-gradient-to-br from-sky-900/35 via-indigo-950/50 to-slate-950 opacity-80" />}
-                
+
                 {isLogo ? (
                   <img
                     src={src}
-                    alt={`${altTitle} - slide ${index + 1}`}
+                    alt={labels.image(altTitle, index)}
                     loading="lazy"
                     decoding="async"
                     className="max-w-full relative z-10 absolute inset-0 w-full h-full object-contain p-8 pointer-events-none block"
@@ -155,22 +121,23 @@ const MultiAssetCarousel = ({ assets, previews, altTitle, onOpen }: { assets: st
                 ) : (
                   <button
                     type="button"
-                    onClick={() => onOpen?.(index)}
+                    onClick={() => onOpen(index)}
+                    tabIndex={selectedIndex === index ? 0 : -1}
                     className="relative z-10 flex h-full w-full items-center justify-center cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0D14] rounded-lg"
-                    aria-label={`Ampliar ${altTitle} - slide ${index + 1}`}
+                    aria-label={labels.open(altTitle, index)}
                   >
                     <img
                       src={previews?.[index]?.src ?? src}
                       srcSet={previews?.[index]?.srcSet || undefined}
                       sizes="(min-width: 1024px) 45vw, 90vw"
-                      alt={`${altTitle} - slide ${index + 1}`}
+                      alt=""
                       loading="lazy"
                       decoding="async"
                       className="max-h-full max-w-full h-auto w-auto object-contain rounded-lg shadow-[0_10px_35px_rgba(0,0,0,0.8)] border border-white/10"
                     />
                   </button>
                 )}
-                
+
                 {!isLogo && <div className="absolute inset-0 bg-gradient-to-t from-[#0A0D14] via-[#0A0D14]/10 to-transparent pointer-events-none z-20" />}
               </div>
             );
@@ -178,21 +145,25 @@ const MultiAssetCarousel = ({ assets, previews, altTitle, onOpen }: { assets: st
         </div>
       </div>
 
-      <button onClick={() => emblaApi?.scrollPrev()} className="absolute top-1/2 left-2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-full bg-white/5  border border-white/10 opacity-0 group-hover:opacity-100 hover:bg-white/10 hover:border-cyan-500/50 hover:text-cyan-400 hover:shadow-[0_0_12px_rgba(0,242,255,0.4)] transition-[opacity,transform,background-color,border-color,width] z-30">
-        <ChevronLeft className="w-4 h-4" />
+      <button type="button" aria-label={labels.previous} onClick={() => emblaApi?.scrollPrev(Boolean(shouldReduceMotion))} className={`${arrowClass} left-2`}>
+        <ChevronLeft aria-hidden="true" className="h-5 w-5" />
       </button>
-      <button onClick={() => emblaApi?.scrollNext()} className="absolute top-1/2 right-2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-full bg-white/5  border border-white/10 opacity-0 group-hover:opacity-100 hover:bg-white/10 hover:border-cyan-500/50 hover:text-cyan-400 hover:shadow-[0_0_12px_rgba(0,242,255,0.4)] transition-[opacity,transform,background-color,border-color,width] z-30">
-        <ChevronRight className="w-4 h-4" />
+      <button type="button" aria-label={labels.next} onClick={() => emblaApi?.scrollNext(Boolean(shouldReduceMotion))} className={`${arrowClass} right-2`}>
+        <ChevronRight aria-hidden="true" className="h-5 w-5" />
       </button>
 
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-30 items-center">
+      <div className="absolute bottom-1 left-1/2 z-30 flex -translate-x-1/2 items-center rounded-full bg-slate-950/90 px-1">
         {assets.map((_, index) => (
-          <button 
+          <button
             key={index}
-            onClick={() => emblaApi?.scrollTo(index)}
-            className={`h-1.5 rounded-full transition-[opacity,transform,background-color,border-color,width] duration-300 ${index === selectedIndex ? 'w-5 bg-cyan-400 shadow-[0_0_8px_#00f2ff]' : 'w-1.5 bg-white/30 hover:bg-white/50'}`}
-            aria-label={`Go to slide ${index + 1}`}
-          />
+            type="button"
+            onClick={() => emblaApi?.scrollTo(index, Boolean(shouldReduceMotion))}
+            className="flex h-7 w-7 items-center justify-center rounded-full"
+            aria-label={labels.show(index)}
+            aria-current={index === selectedIndex ? 'true' : undefined}
+          >
+            <span aria-hidden="true" className={`h-2 rounded-full ${index === selectedIndex ? 'w-4 bg-cyan-300' : 'w-2 bg-slate-400'}`} />
+          </button>
         ))}
       </div>
     </div>
@@ -202,12 +173,22 @@ const MultiAssetCarousel = ({ assets, previews, altTitle, onOpen }: { assets: st
 export function ProjectCard({ project }: { project: Project }) {
   const [isExpanded, setIsExpanded] = useState(false)
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
+  const labels = galleryLabels(lang === 'en')
+  const detailsId = useId()
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const closeButtonRef = useRef<HTMLButtonElement>(null)
+  const openerRef = useRef<HTMLElement | null>(null)
   const shouldReduceMotion = useReducedMotion()
   const pd = t.projectData[project.id]
   const lightboxAssets = project.images && project.images.length > 1 ? project.images : []
   const isLightboxOpen = lightboxIndex !== null && lightboxAssets.length > 0
   const activeLightboxIndex = lightboxIndex ?? 0
+
+  const openLightbox = useCallback((index: number) => {
+    openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    setLightboxIndex(index)
+  }, [])
 
   const closeLightbox = useCallback(() => {
     setLightboxIndex(null)
@@ -232,17 +213,34 @@ export function ProjectCard({ project }: { project: Project }) {
 
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    closeButtonRef.current?.focus()
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') closeLightbox()
-      if (event.key === 'ArrowLeft') showPreviousImage()
-      if (event.key === 'ArrowRight') showNextImage()
+      if (event.key === 'Escape' || event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault()
+        if (event.key === 'Escape') closeLightbox()
+        if (event.key === 'ArrowLeft') showPreviousImage()
+        if (event.key === 'ArrowRight') showNextImage()
+      }
+      if (event.key !== 'Tab') return
+      const buttons = Array.from(dialogRef.current?.querySelectorAll('button:not([disabled])') ?? [])
+      const first = buttons[0]
+      const last = buttons[buttons.length - 1]
+      if (event.shiftKey && document.activeElement === first && last instanceof HTMLElement) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last && first instanceof HTMLElement) {
+        event.preventDefault()
+        first.focus()
+      }
     }
 
     window.addEventListener('keydown', handleKeyDown)
     return () => {
       document.body.style.overflow = previousOverflow
       window.removeEventListener('keydown', handleKeyDown)
+      openerRef.current?.focus()
+      openerRef.current = null
     }
   }, [closeLightbox, isLightboxOpen, showNextImage, showPreviousImage])
 
@@ -255,15 +253,17 @@ export function ProjectCard({ project }: { project: Project }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={closeLightbox}
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
-          aria-label={project.title}
+          aria-label={lang === 'en' ? `Gallery: ${project.title}` : `Galeria: ${project.title}`}
         >
           <button
             type="button"
-            onClick={closeLightbox}
+            ref={closeButtonRef}
+            onClick={(event) => { event.stopPropagation(); closeLightbox() }}
             className="fixed right-4 top-4 md:right-6 md:top-6 w-11 h-11 flex items-center justify-center rounded-full bg-black/70 border border-white/20 text-white hover:bg-white/20 transition-colors z-[10010]"
-            aria-label="Fechar"
+            aria-label={labels.close}
           >
             <X className="w-5 h-5" />
           </button>
@@ -275,7 +275,7 @@ export function ProjectCard({ project }: { project: Project }) {
               showPreviousImage()
             }}
             className="fixed left-3 md:left-6 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-black/70 border border-white/20 text-white hover:bg-white/20 transition-colors z-[10010]"
-            aria-label="Imagem anterior"
+            aria-label={labels.previous}
           >
             <ChevronLeft className="w-6 h-6" />
           </button>
@@ -287,7 +287,7 @@ export function ProjectCard({ project }: { project: Project }) {
               showNextImage()
             }}
             className="fixed right-3 md:right-6 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-black/70 border border-white/20 text-white hover:bg-white/20 transition-colors z-[10010]"
-            aria-label="Próxima imagem"
+            aria-label={labels.next}
           >
             <ChevronRight className="w-6 h-6" />
           </button>
@@ -301,19 +301,23 @@ export function ProjectCard({ project }: { project: Project }) {
           >
             <img
               src={lightboxAssets[activeLightboxIndex]}
-              alt={`${project.title} - slide ${activeLightboxIndex + 1}`}
+              alt={labels.image(project.title, activeLightboxIndex)}
               className="max-w-[94vw] max-h-[78vh] md:max-h-[82vh] object-contain rounded-lg border border-white/10 shadow-[0_24px_80px_rgba(0,0,0,0.65)] bg-black/30"
             />
 
-            <div className="flex items-center justify-center gap-2 rounded-full bg-black/55 border border-white/10 px-4 py-3">
+            <p className="sr-only" aria-live="polite">{labels.position(project.title, activeLightboxIndex)}</p>
+            <div className="flex items-center justify-center gap-1 rounded-full bg-black/90 border border-white/10 px-2 py-2">
               {lightboxAssets.map((_, index) => (
                 <button
                   key={index}
                   type="button"
                   onClick={() => setLightboxIndex(index)}
-                  className={`h-2 rounded-full transition-[opacity,transform,background-color,border-color,width] duration-300 ${index === activeLightboxIndex ? 'w-8 bg-cyan-400 shadow-[0_0_8px_#00f2ff]' : 'w-2 bg-white/35 hover:bg-white/60'}`}
-                  aria-label={`Ir para imagem ${index + 1}`}
-                />
+                  className="flex h-8 w-8 items-center justify-center rounded-full"
+                  aria-label={labels.show(index)}
+                  aria-current={index === activeLightboxIndex ? 'true' : undefined}
+                >
+                  <span aria-hidden="true" className={`h-2 rounded-full ${index === activeLightboxIndex ? 'w-5 bg-cyan-300' : 'w-2 bg-slate-400'}`} />
+                </button>
               ))}
             </div>
           </motion.div>
@@ -325,13 +329,11 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <motion.article
       className="glass-card rounded-2xl overflow-hidden flex flex-col group relative"
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 40 }}
-      whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
+      initial={false}
+
     >
       {/* Visual Header (Ícone ou Imagem) */}
-      <div className="relative h-[320px] md:h-[360px] w-full overflow-hidden flex flex-col items-center justify-center p-6 text-center border-b border-white/5 bg-white/5 group-hover:bg-white/10 transition-colors">
+      <div className="relative h-56 sm:h-64 lg:h-72 w-full overflow-hidden flex flex-col items-center justify-center p-6 text-center border-b border-white/5 bg-white/5 group-hover:bg-white/10 transition-colors">
 
         {/* Este é o Efeito "Gooey/Liquid" em CSS que distorce as cores por baixo quando o card passa por cima do fundo */}
         <div className="absolute inset-0 z-0 bg-gradient-to-b from-transparent to-black/40 pointer-events-none" />
@@ -346,7 +348,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <AnimatePresence mode="wait">
           {project.images && project.images.length > 1 ? (
              <motion.div key="multi" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 w-full h-full z-10">
-               <MultiAssetCarousel assets={project.images} previews={project.imagePreviews} altTitle={project.title} onOpen={setLightboxIndex} />
+               <MultiAssetCarousel assets={project.images} previews={project.imagePreviews} altTitle={project.title} onOpen={openLightbox} />
              </motion.div>
           ) : project.images && project.images.length === 1 ? (
              <motion.div key="single" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 flex items-center justify-center z-20">
@@ -359,13 +361,13 @@ export function ProjectCard({ project }: { project: Project }) {
           ) : (
              <motion.div key="icon" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 flex flex-col items-center justify-center z-20">
                {iconMap[project.icon]}
-               <h3 className="text-2xl font-bold text-gray-200">{pd?.subtitle ?? project.subtitle}</h3>
+               <p className="mx-5 max-w-sm text-base font-semibold text-slate-200 sm:text-lg">{pd?.subtitle ?? project.subtitle}</p>
              </motion.div>
           )}
         </AnimatePresence>
       </div>
 
-      <div className="p-8 flex flex-col flex-grow bg-black/75">
+      <div className="flex flex-grow flex-col bg-black/75 p-5 sm:p-8">
         <h3 className="text-2xl font-bold text-white mb-2">{project.title}</h3>
         <p className="text-sm text-gray-300 mb-4 leading-relaxed font-medium">
           {formatDescription(pd?.description ?? project.description)}
@@ -373,32 +375,36 @@ export function ProjectCard({ project }: { project: Project }) {
 
         <a
           href={getProjectPath(project.id, t.meta.lang === 'en' ? 'en' : 'pt-br')}
-          className="text-accent-end text-xs font-bold uppercase tracking-wider mb-3 hover:text-accent-start transition-colors w-fit"
+          className="mb-3 inline-flex min-h-10 w-fit items-center rounded text-sm font-bold text-indigo-200 underline underline-offset-4 transition-colors hover:text-white"
         >
           {t.projects.labels.viewCase}
         </a>
 
         <button
+          type="button"
+          aria-expanded={isExpanded}
+          aria-controls={detailsId}
           onClick={() => setIsExpanded(!isExpanded)}
-          className="text-accent-end text-xs font-bold uppercase tracking-wider mb-4 hover:text-accent-start transition-colors flex items-center gap-1 focus:outline-none w-fit"
+          className="mb-3 inline-flex min-h-10 w-fit items-center gap-1 rounded text-sm font-bold text-indigo-200 transition-colors hover:text-white"
         >
           <span>{isExpanded ? t.projects.labels.hideDetails : t.projects.labels.showDetails}</span>
           <motion.div
             animate={{ rotate: isExpanded ? 180 : 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.3 }}
           >
             <ChevronDown className="w-4 h-4" />
           </motion.div>
         </button>
 
         {/* Acordeão Animado com Framer Motion */}
-        <AnimatePresence>
+        <div id={detailsId}>
+        <AnimatePresence initial={false}>
           {isExpanded && (
             <motion.div
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.4, ease: "easeInOut" }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.4, ease: "easeInOut" }}
               className="overflow-hidden"
             >
               <div className="text-sm text-gray-300 space-y-3 p-4 bg-white/5 rounded-xl border border-white/10 mb-6 ">
@@ -408,27 +414,28 @@ export function ProjectCard({ project }: { project: Project }) {
             </motion.div>
           )}
         </AnimatePresence>
+        </div>
 
         {/* Footer do Card */}
         <div className="mt-auto flex flex-col gap-4">
           <div className="flex flex-wrap gap-2">
             {project.badges.map((badge, idx) => (
               <span key={idx} className={clsx("text-[10px] font-bold border px-2 py-0.5 rounded-md uppercase bg-black/20", badge.colorClass)}>
-                {badge.text}
+                {badge.text === 'Em evolução' && lang === 'en' ? 'In progress' : badge.text}
               </span>
             ))}
           </div>
 
           {(project.links?.demo || project.links?.github) && (
-             <div className="flex items-center gap-3 pt-4 border-t border-white/10">
+             <div className="flex flex-wrap items-center gap-3 border-t border-white/10 pt-4">
                 {project.links.demo && (
-                  <a href={project.links.demo} target="_blank" rel="noreferrer" className="flex-1 bg-gradient-to-r from-accent-start to-accent-end text-white text-xs font-bold py-2.5 rounded-lg text-center shadow-neon hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+                  <a href={project.links.demo} target="_blank" rel="noreferrer" className="min-h-11 min-w-24 flex-1 bg-indigo-700 text-white text-xs font-bold py-2.5 rounded-lg text-center shadow-neon hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
                     <ExternalLink className="w-4 h-4" /> {t.projects.labels.viewDemo}
                   </a>
 
                 )}
                 {project.links.github && (
-                  <a href={project.links.github} target="_blank" rel="noreferrer" className="flex-1 bg-white/5 border border-white/10 text-white text-xs font-bold py-2.5 rounded-lg text-center hover:bg-white/10 transition-colors flex items-center justify-center gap-2">
+                  <a href={project.links.github} target="_blank" rel="noreferrer" className="min-h-11 min-w-24 flex-1 bg-white/5 border border-white/10 text-white text-xs font-bold py-2.5 rounded-lg text-center hover:bg-white/10 transition-colors flex items-center justify-center gap-2">
                     <Github className="w-4 h-4" /> {t.projects.labels.code}
                   </a>
                 )}

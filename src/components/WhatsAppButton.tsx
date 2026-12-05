@@ -1,24 +1,23 @@
 import { MessageCircle } from 'lucide-react'
+import { WHATSAPP_URL } from '../contact'
 import { useLanguage } from '../i18n'
-
-const WHATSAPP_NUMBER = '11977912705'
 
 export function WhatsAppButton() {
   const { t } = useLanguage()
 
   return (
     <a
-      href={`https://wa.me/${WHATSAPP_NUMBER}`}
+      href={WHATSAPP_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-400 text-white p-4 rounded-full shadow-lg hover:shadow-xl transition-[opacity,transform,background-color,border-color,width] duration-300 hover:scale-110 group"
+      className="group fixed right-4 z-40 inline-flex min-h-12 min-w-12 items-center justify-center rounded-full bg-green-700 text-white shadow-lg transition-colors hover:bg-green-600 sm:right-6"
+      style={{ bottom: 'max(1rem, env(safe-area-inset-bottom))' }}
       aria-label={t.whatsapp.ariaLabel}
     >
-      <MessageCircle size={28} />
-      <span className="absolute right-16 top-1/2 -translate-y-1/2 bg-gray-900 text-white text-sm px-3 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+      <MessageCircle aria-hidden="true" size={24} />
+      <span aria-hidden="true" className="pointer-events-none absolute right-14 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-lg bg-gray-900 px-3 py-1 text-sm text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
         {t.whatsapp.tooltip}
       </span>
     </a>
   )
 }
-

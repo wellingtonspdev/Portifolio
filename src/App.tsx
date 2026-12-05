@@ -87,11 +87,11 @@ function App() {
           >
         {projectId ? <ProjectDetailPage projectId={projectId} /> : <>
           <Hero />
+          <div className="deferred-section deferred-projects"><ProjectSection /></div>
           <div className="deferred-section"><AboutSection /></div>
           <div className="deferred-section"><CareerSection /></div>
           <div className="deferred-section"><ExperienceSection /></div>
           <div className="deferred-section"><SupplementaryExperienceSection /></div>
-          <div className="deferred-section deferred-projects"><ProjectSection /></div>
           <div className="deferred-section"><SkillsSection /></div>
           <div className="deferred-section"><KeywordsSection /></div>
           <div className="deferred-section"><CertificationsSection /></div>

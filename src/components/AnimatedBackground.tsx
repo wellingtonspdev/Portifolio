@@ -11,18 +11,31 @@ class BackgroundBoundary extends Component<{ children: ReactNode; onFailure: () 
 
 export function AnimatedBackground() {
   const [mount, setMount] = useState(false)
+  const [reduceMotion, setReduceMotion] = useState(true)
   const [ready, setReady] = useState(false)
   const [failed, setFailed] = useState(false)
   const onReady = useCallback(() => setReady(true), [])
   const onFailure = useCallback(() => { setReady(false); setFailed(true) }, [])
   useEffect(() => {
-    // Let the useful content paint first. The CSS background is already moving.
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const syncPreference = () => setReduceMotion(media.matches)
+    syncPreference()
+    media.addEventListener('change', syncPreference)
+    return () => media.removeEventListener('change', syncPreference)
+  }, [])
+  useEffect(() => {
+    if (reduceMotion) {
+      setMount(false)
+      setReady(false)
+      return
+    }
+    // Let the useful content paint first, then progressively add the WebGL backdrop.
     const timeout = window.setTimeout(() => setMount(true), 350)
     return () => window.clearTimeout(timeout)
-  }, [])
+  }, [reduceMotion])
   return <div className="animated-background" aria-hidden="true">
     {(!ready || failed) && <div className="space-fallback" />}
-    {mount && !failed && <BackgroundBoundary onFailure={onFailure}>
+    {mount && !reduceMotion && !failed && <BackgroundBoundary onFailure={onFailure}>
       <Suspense fallback={null}><SpaceBackground onReady={onReady} onFailure={onFailure} /></Suspense>
     </BackgroundBoundary>}
   </div>

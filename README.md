@@ -8,7 +8,7 @@
 
 Este repositório não é apenas a página de apresentação profissional de Wellington Siqueira Porto: é um produto frontend público construído para apresentar contexto, decisões, tecnologias e evidências de cada case.
 
-O objetivo é substituir uma apresentação baseada apenas em listas de skills por uma experiência que conecte trajetória acadêmica, estágio, pesquisa CNPq, projetos autorais e formas de contato. O público principal são recrutadores e equipes que avaliam candidaturas para estágio, trainee e desenvolvimento júnior em backend, full stack e aplicações web.
+O objetivo é substituir uma apresentação baseada apenas em listas de skills por uma experiência que conecte trajetória acadêmica, estágio, pesquisa CNPq, projetos autorais e formas de contato. O público principal são recrutadores e equipes que avaliam candidaturas para vagas de desenvolvimento backend, APIs, automação e produtos com IA aplicada.
 
 ## O que a aplicação entrega
 
@@ -16,7 +16,7 @@ O objetivo é substituir uma apresentação baseada apenas em listas de skills p
 - Cases individuais com problema, solução, papel, processo e aprendizados.
 - Trajetória acadêmica, iniciação científica CNPq e experiência prática na Fatec.
 - Projetos autorais, acadêmicos e institucionais com links de código e demonstrações quando disponíveis.
-- Currículo em PDF, LinkedIn, GitHub e contato direto por WhatsApp.
+- Currículos em PDF em PT-BR e EN, LinkedIn, GitHub, e-mail e contato direto por WhatsApp.
 - Navegação com conteúdo imediato, fundo permanentemente animado, carrosséis com miniaturas responsivas e lightbox.
 - SEO técnico com metadados por idioma, Open Graph, Twitter Cards, JSON-LD, robots, sitemap e páginas pré-renderizadas.
 - Publicação automatizada na Vercel e previews para validar alterações.
@@ -62,8 +62,10 @@ Screenshots usam carregamento preguiçoso e efeitos decorativos em CSS. Assets v
 
 | Case | Evidência principal |
 |---|---|
+| VICE CUT AI | Roteamento de modelos via OpenRouter em um pipeline de vídeo baseado no PeakCut |
+| Smart Barber | Regra de filtragem de agendamentos e testes de regressão para a API |
 | Portfólio Profissional | React, TypeScript, Three.js, i18n, SEO e CI/CD em um produto público |
-| Reserva de Laboratórios FATEC | Atuação end-to-end em análise, planejamento, frontend, backend, Docker, documentação e validação |
+| Reserva de Laboratórios FATEC | Mapeamento de reservas, issues, validação das regras existentes e preparação da versão pública |
 | WSP Finance | Projeto 100% autoral — único desenvolvedor, com Node.js, TypeScript, Express, Prisma, PostgreSQL e React |
 | Define Pilates | Tech Lead Acadêmico + Desenvolvedor Full Stack + QA em projeto interdisciplinar |
 | Plataforma Ambiental IBDN | Contribuição transversal full stack em projeto acadêmico de digitalização ambiental |
