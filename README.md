@@ -62,6 +62,8 @@ Screenshots usam carregamento preguiçoso e efeitos decorativos em CSS. Assets v
 
 | Case | Evidência principal |
 |---|---|
+| Carteirinha Digital FATEC | Segundo estágio: módulo de funcionários, backend, integração e QA (sem dados institucionais) |
+| ToolLoop | MVP local: consistência transacional, idempotência HTTP e transactional outbox |
 | VICE CUT AI | Roteamento de modelos via OpenRouter em um pipeline de vídeo baseado no PeakCut |
 | Smart Barber | Regra de filtragem de agendamentos e testes de regressão para a API |
 | Portfólio Profissional | React, TypeScript, Three.js, i18n, SEO e CI/CD em um produto público |

@@ -31,13 +31,14 @@ export function ProjectDetailPage({ projectId }: { projectId: string }) {
           <div className="mt-8 flex flex-wrap gap-2">
             {project.badges.map((badge) => <span key={badge.text} className={`rounded-md border bg-black/20 px-2 py-1 text-xs font-bold ${badge.colorClass}`}>{badge.text}</span>)}
           </div>
-          {(project.links.evidence || project.links.github || project.links.demo) && (
+          {(project.links.evidence || project.links.github || project.links.demo || project.links.article) && (
             <div className="mt-8 flex flex-wrap gap-3">
               {project.links.evidence && (
                 <a href={project.links.evidence} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-cyan-400/40 bg-cyan-400/10 px-5 py-3 text-sm font-bold text-cyan-100 hover:bg-cyan-400/20">
                   <FileCheck className="h-4 w-4" aria-hidden="true" /> {lang === 'en' ? 'View change and tests' : 'Ver alteração e testes'}
                 </a>
               )}
+              {project.links.article && <a href={project.links.article} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-5 py-3 text-sm font-bold text-white hover:bg-white/10"><ExternalLink className="h-4 w-4" aria-hidden="true" /> {lang === "en" ? "Read published research" : "Ler publicação científica"}</a>}
               {project.links.github && (
                 <a href={project.links.github} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-5 py-3 text-sm font-bold text-white hover:bg-white/10">
                   <Github className="h-4 w-4" aria-hidden="true" /> {lang === 'en' ? 'View repository' : 'Ver repositório'}
@@ -63,6 +64,7 @@ export function ProjectDetailPage({ projectId }: { projectId: string }) {
           <article className="rounded-2xl border border-white/10 bg-white/5 p-7"><h2 className="text-xl font-bold text-white">{content.caseStudy.outcomeLabel}</h2><p className="mt-3 leading-relaxed text-gray-300">{content.caseStudy.outcome}</p></article>
         </section>}
 
+        {project.images && project.images.length > 0 && <section className="mt-8 rounded-2xl border border-white/10 bg-white/5 p-6" aria-label={lang === "en" ? "Project visuals" : "Imagens do projeto"}><h2 className="text-xl font-bold text-white">{lang === "en" ? "Project visuals" : "Imagens do projeto"}</h2><div className="mt-5 grid gap-4 sm:grid-cols-2">{project.images.map((src, index) => <a key={src} href={src} target="_blank" rel="noreferrer" className="rounded-lg border border-white/10 p-2 focus-visible:ring-2 focus-visible:ring-cyan-400"><img src={src} alt={lang === "en" ? `${project.title} — illustration ${index + 1}` : `${project.title} — imagem ${index + 1}`} loading="lazy" className="w-full rounded-md object-contain" /></a>)}</div></section>}
         {needsEvidenceRequest && <a href={evidenceHref} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-5 py-3 text-sm font-bold text-emerald-200 hover:bg-emerald-500/20">{t.projects.labels.requestEvidence}</a>}
       </article>
     </section>

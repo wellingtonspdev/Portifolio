@@ -68,6 +68,7 @@ export const en: Locale = {
       { period: '2024 — 2027', title: 'DSM · Fatec Itaquera', description: 'Multidisciplinary education in software development.' },
       { period: '2025', title: 'CNPq research', description: 'Scientific data, relational modeling, and heuristic search.' },
       { period: 'Apr — Jun 2026', title: 'FATEC volunteer internship · 60 hours', description: 'Legacy system modernization with internal users.' },
+      {"period": "Sep – Dec 2026", "title": "FATEC internship · Digital ID", "description": "Employee module and software improvements."},
       { period: 'In progress', title: 'WSP Finance', description: 'Authorial financial management and automation project.' },
     ],
   },
@@ -94,6 +95,9 @@ export const en: Locale = {
   },
 
   projectData: {
+    "carteirinha-digital": {"subtitle": "Institutional internship · employee module", "description": "Second internship at Fatec Itaquera, from September to the second week of December 2026. I contributed to design, implementation and quality assurance of new features, including the employee module.", "problem": "The system needed to support employees as well as students, preserve distinct rules for each audience, and improve institutional workflows.", "solution": "Contributed to the NestJS, TypeScript, Prisma and PostgreSQL REST API, portals and card business rules. Participated in documentation and validation, including QR attendance and receipt recovery.", "caseStudy": {"roleLabel": "My contribution", "role": "Contributed across design, development, and QA within the team.", "processLabel": "Process", "process": ["Mapped student and employee-specific rules.", "Developed and integrated frontend and backend modules.", "Validated registration and attendance flows with technical documentation."], "outcomeLabel": "Outcome and learning", "outcome": "Delivered the employee module and improved workflows. Diagrams are technical illustrations without institutional data."}},
+    "toolloop": {"subtitle": "Transactional API · local MVP", "description": "Modular tool-lending API for a community workshop, focusing on integrity, concurrency and failure recovery.", "problem": "Concurrent reservations can double-book tools; retries and async processing failures can duplicate records.", "solution": "Implemented PostgreSQL ACID transactions, a partial unique index, HTTP idempotency with advisory locking and a transactional outbox worker with leases and fencing tokens.", "caseStudy": {"roleLabel": "My contribution", "role": "Independent backend project demonstrating business rules and reliability.", "processLabel": "Architecture", "process": ["Monorepo with API, worker, contracts and database layer.", "Atomic transaction for loan state, idempotency and outbox event.", "Worker with concurrent claim, time-limited lease, fencing token and recovery."], "outcomeLabel": "Current status", "outcome": "Locally runnable backend MVP, not a public hosted service. The README, diagrams and demonstration runbook explain how to reproduce the workflows. Scope excludes production authentication and exactly-once external delivery."}},
+
     'vice-cut-ai': {
       subtitle: 'Applied AI in a video pipeline',
       description: 'I adapted the open-source PeakCut project and implemented task-based routing through OpenRouter for transcript analysis, captions, and vision.',
@@ -262,6 +266,7 @@ export const en: Locale = {
     technologies: ['PHP', 'CodeIgniter 3', 'MySQL', 'MariaDB', 'Tailwind CSS', 'JavaScript', 'HTMX', 'Alpine.js', 'Docker', 'Docker Compose', 'Git', 'GitHub'],
   },
 
+  secondExperience: {"type": "Institutional internship · second project", "role": "Software Developer (Internship)", "organization": "Digital ID · Fatec Itaquera", "period": "September 2026 – second week of December 2026", "location": "São Paulo, Brazil", "summary": "Contributed to design, implementation and QA of the employee module and Digital ID workflows.", "highlightsLabel": "Key contributions", "highlights": ["Employee module and business rules.", "Frontend and REST API integration.", "Documentation and validation of institutional workflows."], "technologiesLabel": "Technologies applied", "technologies": ["NestJS", "TypeScript", "Prisma", "PostgreSQL", "REST", "QA"]},
   supplementaryExperience: {
     heading: 'Complementary experience',
     role: 'Production Line Supply Operator',

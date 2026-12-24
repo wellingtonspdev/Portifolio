@@ -18,10 +18,12 @@ FONT_ROOTS = (
     Path("/usr/share/fonts/truetype/liberation2"),
 )
 font_root = next((p for p in FONT_ROOTS if (p / "LiberationSans-Regular.ttf").exists()), None)
+if font_root is None and Path("C:/Windows/Fonts/arial.ttf").exists():
+    font_root = Path("C:/Windows/Fonts")
 if font_root is None:
     raise SystemExit("Install Liberation Sans or adjust FONT_ROOTS in this script.")
 for name, suffix in (("ResumeSans", "Regular"), ("ResumeSansBold", "Bold")):
-    pdfmetrics.registerFont(TTFont(name, font_root / f"LiberationSans-{suffix}.ttf"))
+    pdfmetrics.registerFont(TTFont(name, font_root / (("arial.ttf" if suffix == "Regular" else "arialbd.ttf") if font_root.name == "Fonts" else f"LiberationSans-{suffix}.ttf")))
 pdfmetrics.registerFontFamily("ResumeSans", normal="ResumeSans", bold="ResumeSansBold")
 
 NAME = "Wellington Siqueira Porto"
@@ -51,6 +53,9 @@ PT = (
             ("pair", "IA e qualidade", "Integração de modelos via OpenRouter, testes de regressão, Git/GitHub, Docker e revisão de código."),
         )),
         ("Experiência", (
+            ("entry", "Desenvolvedor de Software (estágio) | Fatec Itaquera"),
+            ("meta", "Set/2026 a dez/2026 | Carteirinha Digital"),
+            ("body", "Contribuí na idealização, desenvolvimento e QA do módulo de funcionários e melhorias do sistema (NestJS, TypeScript, Prisma, PostgreSQL)."),
             ("entry", "Desenvolvimento Backend (estágio) | Fatec Itaquera"),
             ("meta", "Abr/2026 a jun/2026 | Estágio voluntário institucional, 60 horas"),
             ("body", "Colaborei na modernização do sistema legado de reserva de laboratórios (PHP, CodeIgniter 3 e MySQL/MariaDB). Mapeei fluxos, documentei melhorias, apoiei a validação das regras de reserva e a preparação da versão pública."),
@@ -65,6 +70,7 @@ PT = (
         ("Formação e pesquisa", (
             ("entry", "Tecnologia em Desenvolvimento de Software Multiplataforma | Fatec Itaquera"),
             ("meta", "Em fase de conclusão | Previsão: jun/2027"),
+            ("project", "Publicação CPS (2026)", "https://publicacoescgesg.cps.sp.gov.br/sict/article/view/768", "Coautor do estudo de caracterização de amostras de solo."),
             ("body", "Iniciação científica com bolsa CNPq: modelagem relacional de dados experimentais e implementação de Greedy Best-First Search para estudo de textura de solo."),
         )),
         ("Certificações selecionadas", (
@@ -86,6 +92,9 @@ EN = (
             ("pair", "AI & quality", "Model integration via OpenRouter, regression testing, Git/GitHub, Docker, and code review."),
         )),
         ("Experience", (
+            ("entry", "Software Developer (Internship) | Fatec Itaquera"),
+            ("meta", "Sep 2026 to Dec 2026 | Digital ID"),
+            ("body", "Contributed to design, development and QA of the employee module and system improvements (NestJS, TypeScript, Prisma, PostgreSQL)."),
             ("entry", "Backend Developer (Internship) | Fatec Itaquera"),
             ("meta", "Apr 2026 to Jun 2026 | Institutional volunteer internship, 60 hours"),
             ("body", "Contributed to modernizing a legacy lab booking system (PHP, CodeIgniter 3, and MySQL/MariaDB). Mapped workflows, documented improvements, helped validate booking rules, and supported the preparation of the public release."),
@@ -100,6 +109,7 @@ EN = (
         ("Education and research", (
             ("entry", "Technology Degree in Multiplatform Software Development | Fatec Itaquera"),
             ("meta", "In progress | Expected Jun 2027"),
+            ("project", "CPS publication (2026)", "https://publicacoescgesg.cps.sp.gov.br/sict/article/view/768", "Co-author of a study on soil sample characterization."),
             ("body", "CNPq-funded undergraduate research: modeled experimental data in a relational database and implemented Greedy Best-First Search to study soil texture."),
         )),
         ("Selected certifications", (
@@ -118,10 +128,10 @@ STYLES = {
     "name": style("Name", 24, 28, "ResumeSansBold", after=3),
     "subtitle": style("Subtitle", 13, 16, "ResumeSansBold", ACCENT, after=8),
     "contact": style("Contact", 9.3, 13, color=ACCENT, after=2),
-    "section": style("Section", 12, 15, "ResumeSansBold", ACCENT, before=13, after=4),
-    "body": style("Body", 10.6, 14.5, after=3.5),
-    "entry": style("Entry", 10.9, 14.7, "ResumeSansBold", before=3, after=0.5),
-    "meta": style("Meta", 9.6, 13.2, color=SUBTLE, after=2.5),
+    "section": style("Section", 11.5, 14, "ResumeSansBold", ACCENT, before=9, after=3),
+    "body": style("Body", 10.1, 13, after=2.5),
+    "entry": style("Entry", 10.4, 13, "ResumeSansBold", before=2, after=0.5),
+    "meta": style("Meta", 9.4, 12, color=SUBTLE, after=2),
 }
 
 def link(label, url):
@@ -148,7 +158,7 @@ def produce(locale, filename, title, sections):
             if kind == "pair":
                 flow.append(Paragraph(f"<b>{escape(value[0])}:</b> {escape(value[1])}", STYLES["body"]))
             elif kind == "project":
-                flow.append(Paragraph(f"{escape(value[0])} · {link(proof, value[1])}", STYLES["entry"]))
+                flow.append(Paragraph(f"{escape(value[0])} · {link(("Artigo" if locale == "pt-BR" else "Article") if "publicacoescgesg" in value[1] else proof, value[1])}", STYLES["entry"]))
                 flow.append(Paragraph(escape(value[2]), STYLES["body"]))
             else:
                 flow.append(Paragraph(escape(value[0]), STYLES[kind]))

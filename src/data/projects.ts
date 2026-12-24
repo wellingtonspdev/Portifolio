@@ -57,9 +57,31 @@ function preview(name: string) {
   return { src: large, srcSet };
 }
 
+import vice_cut_ai_1 from '../assets/case-diagrams/vice-cut-ai-1.svg';
+import vice_cut_ai_2 from '../assets/case-diagrams/vice-cut-ai-2.svg';
+import smart_barber_1 from '../assets/case-diagrams/smart-barber-1.svg';
+import smart_barber_2 from '../assets/case-diagrams/smart-barber-2.svg';
+import wsp_finance_1 from '../assets/case-diagrams/wsp-finance-1.svg';
+import wsp_finance_2 from '../assets/case-diagrams/wsp-finance-2.svg';
+import portfolio_profissional_1 from '../assets/case-diagrams/portfolio-profissional-1.svg';
+import portfolio_profissional_2 from '../assets/case-diagrams/portfolio-profissional-2.svg';
+import cnpq_research_1 from '../assets/case-diagrams/cnpq-research-1.svg';
+import cnpq_research_2 from '../assets/case-diagrams/cnpq-research-2.svg';
+import carteirinha_digital_1 from '../assets/case-diagrams/carteirinha-digital-1.svg';
+import carteirinha_digital_2 from '../assets/case-diagrams/carteirinha-digital-2.svg';
+import toolloop_1 from '../assets/case-diagrams/toolloop-1.svg';
+import toolloop_2 from '../assets/case-diagrams/toolloop-2.svg';
+
+import vicePainel from '../assets/case-diagrams/vice-cut-painel.webp';
+import viceCalendar from '../assets/case-diagrams/vice-cut-calendario.webp';
+import carteiraAluno from '../assets/case-diagrams/carteirinha-aluno.png';
+import carteiraFuncionario from '../assets/case-diagrams/carteirinha-funcionario.png';
 export const projectsData: Project[] = [
+  {"subtitle": "Estágio institucional · módulo de funcionários", "description": "Segundo estágio na Fatec Itaquera, de setembro à segunda semana de dezembro de 2026. Atuei na idealização, desenvolvimento e controle de qualidade de novas funcionalidades, incluindo o módulo de funcionários.", "problem": "O sistema precisava atender funcionários além de alunos, preservar regras distintas de cada público e evoluir fluxos institucionais com consistência.", "solution": "Colaborei na evolução da API REST em NestJS, TypeScript, Prisma e PostgreSQL, dos portais e das regras de carteirinha. Participei da documentação e validação dos fluxos, incluindo presença por QR e recuperação do comprovante.", "id": "carteirinha-digital", "title": "Carteirinha Digital FATEC", "icon": "LayoutDashboard", "badges": [{"text": "NestJS / TypeScript", "colorClass": "border-cyan-800 text-cyan-300"}, {"text": "Prisma / PostgreSQL", "colorClass": "border-cyan-800 text-cyan-300"}, {"text": "REST / QA", "colorClass": "border-cyan-800 text-cyan-300"}], "links": {}, "images": [carteiraAluno, carteiraFuncionario, carteirinha_digital_1, carteirinha_digital_2]},
+  {"subtitle": "API transacional · MVP local", "description": "API modular de empréstimo de ferramentas em oficina comunitária, com foco em integridade, concorrência e recuperação de falhas.", "problem": "Reservas simultâneas podem duplicar empréstimos; reenvios e falhas no processamento assíncrono podem duplicar registros.", "solution": "Implementei transações ACID em PostgreSQL, índice único parcial, idempotência HTTP com advisory lock e uma outbox transacional com worker de leases e fencing token.", "id": "toolloop", "title": "ToolLoop", "icon": "Database", "badges": [{"text": "NestJS / TypeScript", "colorClass": "border-cyan-800 text-cyan-300"}, {"text": "PostgreSQL / Prisma", "colorClass": "border-cyan-800 text-cyan-300"}, {"text": "Transactional Outbox", "colorClass": "border-cyan-800 text-cyan-300"}], "links": {"github": "https://github.com/wellingtonspdev/ToolLoop", "evidence": "https://github.com/wellingtonspdev/ToolLoop/blob/main/docs/05-testing-matrix-and-demo.md"}, "images": [toolloop_1, toolloop_2],"inDevelopment":true},
   {
     id: "vice-cut-ai",
+    images: [vicePainel, viceCalendar, vice_cut_ai_1, vice_cut_ai_2],
     title: "VICE CUT AI",
     subtitle: "IA aplicada a um pipeline de vídeo",
     description: "Adaptação do PeakCut: roteamento de modelos por tarefa para análise de transcrições, seleção de trechos e apoio à geração de miniaturas.",
@@ -78,6 +100,7 @@ export const projectsData: Project[] = [
   },
   {
     id: "smart-barber",
+    images: [smart_barber_1, smart_barber_2],
     title: "Smart Barber",
     subtitle: "Regras de agendamento e testes de API",
     description: "Corrigi a API para excluir agendamentos cancelados das listas e dos totais padrão, sem apagar os registros, e acrescentei um teste de regressão.",
@@ -96,6 +119,7 @@ export const projectsData: Project[] = [
   },
   {
     id: "wsp-finance",
+    images: [wsp_finance_1, wsp_finance_2],
     title: "WSP Finance",
     subtitle: "Projeto autoral de gestão financeira",
     description: "Projeto 100% autoral em desenvolvimento, do qual sou o único desenvolvedor, para apoiar organização financeira, automação de rotinas e comunicação com a contabilidade de pequenos negócios.",
@@ -111,6 +135,7 @@ export const projectsData: Project[] = [
   },
   {
     id: "portfolio-profissional",
+    images: [portfolio_profissional_1, portfolio_profissional_2],
     title: "Portfólio Profissional",
     subtitle: "Projeto autoral de apresentação técnica e carreira",
     description: "Aplicação pública criada para transformar projetos, experiência, formação e pesquisa em cases técnicos navegáveis, bilíngues e prontos para avaliação por recrutadores.",
@@ -194,6 +219,7 @@ export const projectsData: Project[] = [
   },
   {
     id: "cnpq-research",
+    images: [cnpq_research_1, cnpq_research_2],
     title: "Pesquisa CNPq / Iniciação Científica",
     subtitle: "Pesquisa aplicada · dados experimentais · Speckle · algoritmos de busca",
     description: "Participei de uma pesquisa aplicada à caracterização de amostras de solo com metodologia Speckle e busca inteligente, abrangendo experimentos em laboratório, coleta de dados, modelagem computacional e algoritmos de classificação.",
@@ -204,6 +230,6 @@ export const projectsData: Project[] = [
       { text: "CNPq / FATEC", colorClass: "border-amber-800 text-amber-400" },
       { text: "Greedy BFS", colorClass: "border-green-800 text-green-400" }
     ],
-    links: {},
+    links: { article: "https://publicacoescgesg.cps.sp.gov.br/sict/article/view/768" },
   }
 ];

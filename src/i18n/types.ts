@@ -124,6 +124,7 @@ export type Locale = {
     technologiesLabel: string
     technologies: string[]
   }
+  secondExperience: Omit<Locale["experience"], "heading" | "subtitle">
   supplementaryExperience: {
     heading: string
     role: string
