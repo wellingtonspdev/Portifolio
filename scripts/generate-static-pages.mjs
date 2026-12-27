@@ -5,7 +5,7 @@ const siteUrl = 'https://wellingtonsp.uk/'
 const dist = 'dist'
 const projects = [
   ["carteirinha-digital", "Carteirinha Digital FATEC", "Segundo estágio na Fatec Itaquera, de setembro à segunda semana de dezembro de 2026. Atuei na idealização, desenvolvimento e controle de qualidade de novas funcionalidades, incluindo o módulo de funcionários.", "Second internship at Fatec Itaquera, from September to the second week of December 2026. I contributed to design, implementation and quality assurance of new features, including the employee module."],
-  ["toolloop", "ToolLoop", "API modular de empréstimo de ferramentas em oficina comunitária, com foco em integridade, concorrência e recuperação de falhas.", "Modular tool-lending API for a community workshop, focusing on integrity, concurrency and failure recovery."],
+  ["toolloop", "ToolLoop", "API modular de empréstimo de ferramentas com integridade transacional, concorrência, recuperação de falhas e servidor MCP de consulta para assistentes de IA.", "Modular tool-lending API with transactional integrity, concurrency, failure recovery and a read-only MCP server for AI assistants."],
 
   ['vice-cut-ai', 'VICE CUT AI', 'Adaptação do PeakCut com roteamento de modelos por tarefa no OpenRouter e testes de análise editorial, legendas e visão.', 'PeakCut adaptation with task-based model routing through OpenRouter and tests for editorial analysis, captions, and vision.'],
   ['smart-barber', 'Smart Barber', 'Correção e teste de regressão na API: reservas canceladas não aparecem nas listas e nos totais padrão.', 'API fix and regression test: canceled bookings are excluded from default lists and totals.'],

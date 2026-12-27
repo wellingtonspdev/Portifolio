@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Integração MCP / MCP integration</title><desc id="desc">Cliente MCP comunica com adaptador de somente leitura por stdio, que consulta a API REST autenticada do ToolLoop; a API acessa PostgreSQL. Schematic only, no real data.</desc>
+  <rect width="960" height="540" rx="24" fill="#0c1325"/><path d="M42 65h876M42 475h876" stroke="#2d465a"/>
+  <g font-family="Arial,sans-serif">
+    <text x="42" y="50" fill="#8edbff" font-size="18" letter-spacing="2">CASE STUDY • TOOLLOOP</text>
+    <text x="42" y="126" fill="#fff" font-size="38" font-weight="700">Integração MCP / MCP integration</text>
+    <text x="42" y="166" fill="#94aec6" font-size="20">SOMENTE LEITURA / READ-ONLY</text>
+    <g fill="#15263b" stroke="#4dd7e7" stroke-opacity=".7"><rect x="42" y="219" width="194" height="116" rx="18"/><rect x="263" y="219" width="194" height="116" rx="18"/><rect x="484" y="219" width="194" height="116" rx="18"/><rect x="705" y="219" width="213" height="116" rx="18"/></g>
+    <g text-anchor="middle" font-weight="700" font-size="20" fill="#e5f6ff"><text x="139" y="261">MCP client</text><text x="360" y="261">MCP adapter</text><text x="581" y="261">REST API</text><text x="811.5" y="261">PostgreSQL</text></g>
+    <g text-anchor="middle" font-size="16" fill="#b6c8db"><text x="139" y="288">Inspector / AI host</text><text x="360" y="288">TypeScript + Zod</text><text x="581" y="288">GET /v1/tools</text><text x="811.5" y="288">Catalog + loans</text><text x="360" y="310">Input &amp; output</text><text x="581" y="310">Role authorization</text></g>
+    <g stroke="#8edbff" stroke-width="3" fill="none"><path d="M236 277h25m-8-6 7 6-7 6"/><path d="M457 277h25m-8-6 7 6-7 6"/><path d="M678 277h25m-8-6 7 6-7 6"/></g>
+    <g text-anchor="middle" fill="#8edbff" font-size="14"><text x="249" y="206">stdio</text><text x="470" y="206">HTTP</text><text x="691" y="206">SQL</text></g>
+    <rect x="42" y="361" width="876" height="50" rx="12" fill="#13283b"/><text x="62" y="392" font-size="18" fill="#b9e6f3">49 testes / tests · MCP Inspector · PostgreSQL 16 · no public service</text>
+    <text x="42" y="445" fill="#b6c8db" font-size="20">Ilustração esquemática • sem dados reais / Schematic • no real data</text><text x="42" y="510" fill="#8198b6" font-size="17">WELLINGTON SIQUEIRA PORTO</text>
+  </g>
+</svg>
