@@ -10,9 +10,10 @@
 
   body {
     background-image:
-      radial-gradient(ellipse at 18% 12%, rgba(37, 99, 235, 0.14), transparent 38%),
-      radial-gradient(ellipse at 84% 20%, rgba(124, 58, 237, 0.12), transparent 42%),
-      linear-gradient(180deg, #030014 0%, #050811 55%, #030014 100%);
+      radial-gradient(ellipse at 18% 10%, rgba(99, 102, 241, 0.18), transparent 40%),
+      radial-gradient(ellipse at 84% 18%, rgba(139, 92, 246, 0.2), transparent 44%),
+      radial-gradient(ellipse at 50% 100%, rgba(167, 139, 250, 0.1), transparent 50%),
+      linear-gradient(180deg, #05001a 0%, #08061a 55%, #05001a 100%);
     background-repeat: no-repeat;
   }
 
@@ -49,8 +50,67 @@
   }
 
   .glass-card:hover {
-    @apply border-[rgba(139,92,246,0.3)] shadow-glass-hover;
+    @apply border-[rgba(167,139,250,0.4)] shadow-glass-hover;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2), 0 0 28px rgba(139, 92, 246, 0.18);
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .glass-card {
+      transition-property: background-color, border-color, box-shadow, opacity, transform;
+      transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .glass-card:hover {
+      transform: translateY(-3px);
+    }
+  }
+
+  .hero-glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 55% 45% at 50% 38%, rgba(139, 92, 246, 0.22), transparent 70%),
+      radial-gradient(ellipse 30% 25% at 50% 42%, rgba(196, 181, 253, 0.1), transparent 70%);
+  }
+
+  .text-lavender-gradient {
+    background-image: linear-gradient(180deg, #ffffff 30%, #ddd6fe 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .nav-link-glow {
+    text-underline-offset: 6px;
+    text-decoration-color: rgba(196, 181, 253, 0.7);
+  }
+
+  .scroll-progress {
+    display: none;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .scroll-progress {
+        display: block;
+        position: absolute;
+        left: 0;
+        bottom: -1px;
+        height: 2px;
+        width: 100%;
+        transform-origin: left;
+        background: linear-gradient(90deg, #6366f1, #a78bfa, #ddd6fe);
+        animation: scroll-progress-grow linear both;
+        animation-timeline: scroll(root);
+      }
+    }
+  }
+}
+
+@keyframes scroll-progress-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 .animated-background {
@@ -80,9 +140,9 @@
   content: '';
   position: absolute;
   inset: -5%;
-  background: radial-gradient(ellipse at 25% 55%, rgba(59,130,246,.25), transparent 50%),
-    radial-gradient(ellipse at 80% 25%, rgba(139,92,246,.2), transparent 50%),
-    radial-gradient(circle, #b5caff 1px, transparent 1.5px);
+  background: radial-gradient(ellipse at 25% 55%, rgba(99,102,241,.25), transparent 50%),
+    radial-gradient(ellipse at 80% 25%, rgba(167,139,250,.28), transparent 50%),
+    radial-gradient(circle, #d4c8ff 1px, transparent 1.5px);
   background-size: auto, auto, 97px 113px;
   animation: space-drift 40s ease-in-out infinite alternate;
 }

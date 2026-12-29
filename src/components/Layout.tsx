@@ -40,7 +40,7 @@ function LanguageToggle() {
           aria-checked={lang === l}
           tabIndex={lang === l ? 0 : -1}
           onClick={() => changeLanguage(l)}
-          className={`relative min-h-10 min-w-9 rounded-full px-2 text-xs font-bold uppercase tracking-wider transition-colors sm:min-w-10 ${lang === l ? 'bg-indigo-700 text-white' : 'text-slate-300 hover:text-white'}`}
+          className={`relative min-h-10 min-w-9 rounded-full px-2 text-xs font-bold uppercase tracking-wider transition-colors sm:min-w-10 ${lang === l ? 'bg-violet-700 text-white' : 'text-slate-300 hover:text-white'}`}
         >
           {l === 'pt-br' ? 'PT' : 'EN'}
         </button>
@@ -53,7 +53,7 @@ export function Layout({ children }: { children: ReactNode }) {
   const { t, lang } = useLanguage()
   const isEnglish = lang === 'en'
   const homePath = getBasePath(lang)
-  const navLink = 'min-h-10 items-center rounded px-1.5 text-xs font-semibold text-slate-200 hover:text-white hover:underline sm:text-sm lg:px-2'
+  const navLink = 'min-h-10 items-center rounded px-1.5 text-xs font-semibold text-slate-200 hover:text-violet-100 hover:underline nav-link-glow sm:text-sm lg:px-2'
 
   return (
     <div className="relative isolate min-h-screen">
@@ -68,11 +68,12 @@ export function Layout({ children }: { children: ReactNode }) {
       >
         {isEnglish ? 'Skip to content' : 'Pular para o conteúdo'}
       </a>
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-glass-border bg-[#070a10]/95 backdrop-blur-sm">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-[rgba(167,139,250,0.14)] bg-[#0a0818]/95 backdrop-blur-sm">
+        <div aria-hidden="true" className="scroll-progress" />
         <nav aria-label={isEnglish ? 'Main navigation' : 'Navegação principal'} className="container mx-auto flex items-center justify-between gap-1 px-3 py-2 sm:gap-3 sm:px-6 sm:py-3">
           <a href={homePath} aria-label={isEnglish ? 'Wellington Siqueira Porto, home' : 'Wellington Siqueira Porto, início'} className="min-w-0 rounded text-sm font-bold tracking-tighter text-white sm:text-xl">
-            <span className="sm:hidden">WSP<span className="text-indigo-300">.dev</span></span>
-            <span className="hidden sm:inline">wellingtonsp<span className="text-indigo-300">.dev</span></span>
+            <span className="sm:hidden">WSP<span className="text-violet-300">.dev</span></span>
+            <span className="hidden sm:inline">wellingtonsp<span className="text-violet-300">.dev</span></span>
           </a>
           <div className="flex min-w-0 items-center gap-1 sm:gap-2 lg:gap-3">
             <a href={`${homePath}#projetos`} className={`inline-flex ${navLink}`}>{isEnglish ? 'Projects' : 'Projetos'}</a>

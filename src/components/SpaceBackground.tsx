@@ -110,8 +110,8 @@ function SpiralGalaxy({ isMobile }: { isMobile: boolean }) {
     const phases = new Float32Array(count)
     const coreCenter = new THREE.Color('#ffffff')
     const coreHalo = new THREE.Color('#ffddaa')
-    const armColor = new THREE.Color('#3b82f6')
-    const edgeColor = new THREE.Color('#081c3c')
+    const armColor = new THREE.Color('#8b6cf6')
+    const edgeColor = new THREE.Color('#1e1b4b')
     const finalColor = new THREE.Color()
 
     const NUM_ARMS = 2

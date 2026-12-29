@@ -9,23 +9,24 @@ export function Hero() {
 
   return (
     <section id="home" aria-labelledby="hero-name" className="relative z-10 flex min-h-[min(100svh,54rem)] items-center justify-center pt-28 pb-16 md:pt-32 md:pb-20">
+      <div aria-hidden="true" className="hero-glow" />
       <div className="container mx-auto px-5 text-center sm:px-6">
         <div className="mx-auto max-w-4xl">
           <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-green-500/25 bg-green-500/10 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-green-300 sm:px-4">
             <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-green-400" />
             {t.hero.badge}
           </p>
-          <h1 id="hero-name" className="mb-4 text-[clamp(2rem,7vw,4.5rem)] font-extrabold leading-tight tracking-tighter text-white">
+          <h1 id="hero-name" className="mb-4 text-[clamp(2rem,7vw,4.5rem)] font-extrabold leading-tight tracking-tighter text-lavender-gradient">
             Wellington Siqueira Porto
           </h1>
-          <h2 className="mb-5 text-xl font-semibold leading-snug text-indigo-200 sm:text-3xl">
+          <h2 className="mb-5 text-xl font-semibold leading-snug text-violet-200 sm:text-3xl">
             {t.hero.role}
           </h2>
           <p className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-xl">
             {t.hero.tagline}
           </p>
           <div className="flex flex-wrap justify-center gap-3">
-            <a href="#projetos" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-indigo-700 px-6 py-3 font-bold text-white shadow-neon transition-colors hover:bg-indigo-600">
+            <a href="#projetos" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-violet-700 px-6 py-3 font-bold text-white shadow-neon transition-[background-color,box-shadow,transform] hover:bg-violet-600 hover:shadow-[0_0_28px_rgba(167,139,250,0.45)] active:translate-y-px motion-reduce:transition-none">
               {t.hero.cta}
             </a>
             <ResumeButton label={t.nav.resume} />
