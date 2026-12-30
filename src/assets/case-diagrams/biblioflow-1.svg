@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img">
+  <title>BiblioFlow Lab — Arquitetura RAG + n8n / Architecture</title>
+  <desc>Fluxo entre UI Web, webhook n8n 2.49.9 loopback, FastAPI guardrails/ToolRouter e SQLite FTS5 com citações estritas.</desc>
+  <rect width="960" height="540" rx="24" fill="#0c1325"/>
+  <path d="M42 65h876M42 475h876" stroke="#2d465a"/>
+  <g font-family="Arial,sans-serif">
+    <text x="42" y="50" fill="#a78bfa" font-size="18" letter-spacing="2">CASE STUDY • BIBLIOFLOW LAB</text>
+    <text x="42" y="122" fill="#fff" font-size="36" font-weight="700">Arquitetura RAG + n8n / Architecture</text>
+    <text x="42" y="160" fill="#94aec6" font-size="19">DIAGRAMA TÉCNICO • DADOS SINTÉTICOS / SYNTHETIC DATA</text>
+
+    <rect x="42" y="210" width="196" height="114" rx="18" fill="#15263b" stroke="#4dd7e7" stroke-opacity=".75"/>
+    <text x="140" y="256" text-anchor="middle" font-size="18" font-weight="700" fill="#e5f6ff">UI Web</text>
+    <text x="140" y="282" text-anchor="middle" font-size="14" fill="#94aec6">Visitante / Gestor</text>
+    <text x="140" y="302" text-anchor="middle" font-size="13" fill="#8edbff">127.0.0.1:8090</text>
+
+    <path d="M238 267h24" stroke="#8edbff" stroke-width="3"/>
+    <path d="m255 261 7 6 -7 6" fill="none" stroke="#8edbff" stroke-width="3"/>
+
+    <rect x="264" y="210" width="206" height="114" rx="18" fill="#15263b" stroke="#a78bfa" stroke-opacity=".8"/>
+    <text x="367" y="256" text-anchor="middle" font-size="18" font-weight="700" fill="#f3e8ff">n8n 2.49.9</text>
+    <text x="367" y="282" text-anchor="middle" font-size="14" fill="#c4b5fd">Webhook loopback</text>
+    <text x="367" y="302" text-anchor="middle" font-size="13" fill="#94aec6">X-Webhook-Secret</text>
+
+    <path d="M470 267h24" stroke="#8edbff" stroke-width="3"/>
+    <path d="m487 261 7 6 -7 6" fill="none" stroke="#8edbff" stroke-width="3"/>
+
+    <rect x="496" y="210" width="206" height="114" rx="18" fill="#15263b" stroke="#4dd7e7" stroke-opacity=".75"/>
+    <text x="599" y="256" text-anchor="middle" font-size="18" font-weight="700" fill="#e5f6ff">FastAPI</text>
+    <text x="599" y="282" text-anchor="middle" font-size="14" fill="#94aec6">Guardrails + ToolRouter</text>
+    <text x="599" y="302" text-anchor="middle" font-size="13" fill="#8edbff">max 3 calls/turn</text>
+
+    <path d="M702 267h24" stroke="#8edbff" stroke-width="3"/>
+    <path d="m719 261 7 6 -7 6" fill="none" stroke="#8edbff" stroke-width="3"/>
+
+    <rect x="728" y="210" width="190" height="114" rx="18" fill="#15263b" stroke="#34d399" stroke-opacity=".75"/>
+    <text x="823" y="256" text-anchor="middle" font-size="18" font-weight="700" fill="#ecfdf5">SQLite FTS5</text>
+    <text x="823" y="282" text-anchor="middle" font-size="14" fill="#a7f3d0">Extractive padrão</text>
+    <text x="823" y="302" text-anchor="middle" font-size="13" fill="#94aec6">Citações estritas</text>
+
+    <rect x="42" y="352" width="876" height="60" rx="14" fill="#101a30" stroke="#2d465a"/>
+    <text x="480" y="388" text-anchor="middle" font-size="15" fill="#cbd5e1">OpenRouter :free validado apenas por mocks • fallback explícito para extractive_fallback • sem dados privados</text>
+
+    <text x="42" y="450" fill="#b6c8db" font-size="17">Ilustração técnica baseada no código público (commit 296ce02) • sem serviço hospedado</text>
+    <text x="42" y="510" fill="#8198b6" font-size="17">WELLINGTON SIQUEIRA PORTO</text>
+  </g>
+</svg>

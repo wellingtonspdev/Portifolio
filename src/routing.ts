@@ -1,6 +1,7 @@
 export const projectSlugs = [
   'carteirinha-digital',
   'toolloop',
+  'biblioflow-lab',
   'vice-cut-ai',
   'smart-barber',
   'portfolio-profissional',

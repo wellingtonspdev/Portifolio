@@ -72,14 +72,38 @@ import carteirinha_digital_2 from '../assets/case-diagrams/carteirinha-digital-2
 import toolloop_1 from '../assets/case-diagrams/toolloop-1.svg';
 import toolloop_2 from '../assets/case-diagrams/toolloop-2.svg';
 import toolloop_3 from '../assets/case-diagrams/toolloop-3.svg';
+import biblioflow_1 from '../assets/case-diagrams/biblioflow-1.svg';
+import biblioflow_2 from '../assets/case-diagrams/biblioflow-2.svg';
 
 import vicePainel from '../assets/case-diagrams/vice-cut-painel.webp';
 import viceCalendar from '../assets/case-diagrams/vice-cut-calendario.webp';
 import carteiraAluno from '../assets/case-diagrams/carteirinha-aluno.png';
 import carteiraFuncionario from '../assets/case-diagrams/carteirinha-funcionario.png';
+import biblioflowVisitor from '../assets/case-diagrams/biblioflow-visitor.png';
+import biblioflowManager from '../assets/case-diagrams/biblioflow-manager.png';
 export const projectsData: Project[] = [
   {"subtitle": "Estágio institucional · módulo de funcionários", "description": "Segundo estágio na Fatec Itaquera, de setembro à segunda semana de dezembro de 2026. Atuei na idealização, desenvolvimento e controle de qualidade de novas funcionalidades, incluindo o módulo de funcionários.", "problem": "O sistema precisava atender funcionários além de alunos, preservar regras distintas de cada público e evoluir fluxos institucionais com consistência.", "solution": "Colaborei na evolução da API REST em NestJS, TypeScript, Prisma e PostgreSQL, dos portais e das regras de carteirinha. Participei da documentação e validação dos fluxos, incluindo presença por QR e recuperação do comprovante.", "id": "carteirinha-digital", "title": "Carteirinha Digital FATEC", "icon": "LayoutDashboard", "badges": [{"text": "NestJS / TypeScript", "colorClass": "border-cyan-800 text-cyan-300"}, {"text": "Prisma / PostgreSQL", "colorClass": "border-cyan-800 text-cyan-300"}, {"text": "REST / QA", "colorClass": "border-cyan-800 text-cyan-300"}], "links": {}, "images": [carteiraAluno, carteiraFuncionario, carteirinha_digital_1, carteirinha_digital_2]},
   {"subtitle": "API transacional e integração MCP · MVP local", "description": "API modular de empréstimo de ferramentas com integridade transacional, concorrência, recuperação de falhas e servidor MCP de consulta para assistentes de IA.", "problem": "Reservas simultâneas, reenvios e falhas assíncronas podem duplicar registros. Assistentes de IA precisam consultar o catálogo sem acesso direto ao banco ou a operações administrativas.", "solution": "Implementei transações ACID em PostgreSQL, índice único parcial, idempotência HTTP e outbox transacional com worker de leases e fencing token. Acrescentei um adaptador MCP TypeScript de somente leitura, com validação Zod, paginação, timeout e autenticação delegada à API.", "id": "toolloop", "title": "ToolLoop", "icon": "Database", "badges": [{"text": "NestJS / TypeScript", "colorClass": "border-cyan-800 text-cyan-300"}, {"text": "PostgreSQL / Prisma", "colorClass": "border-cyan-800 text-cyan-300"}, {"text": "Transactional Outbox", "colorClass": "border-cyan-800 text-cyan-300"}, {"text": "MCP / Zod", "colorClass": "border-emerald-800 text-emerald-300"}], "links": {"github": "https://github.com/wellingtonspdev/ToolLoop", "evidence": "https://github.com/wellingtonspdev/ToolLoop/blob/main/docs/07-mcp-catalog.md"}, "images": [toolloop_1, toolloop_2, toolloop_3], "inDevelopment": true},
+  {
+    id: "biblioflow-lab",
+    title: "BiblioFlow Lab",
+    subtitle: "RAG extrativo offline, workflow n8n 2.49.9 e avaliação reproduzível",
+    description: "Assistente RAG local-first em FastAPI e SQLite FTS5 com gestão de acervo, workflow n8n sanitizado (loopback) e golden eval para a biblioteca fictícia Biblioteca Municipal Aurora.",
+    problem: "Assistentes sem grounding podem inventar respostas, misturar normas antigas e vigentes ou expor dados e credenciais em fluxos de automação.",
+    solution: "Construí retrieval com SQLite FTS5 e resolução de conflito de vigência (v2 vs v1), validador estrito de citações, ToolRouter limitado a 3 chamadas/turno e webhook n8n 2.49.9 protegido por segredo.",
+    icon: "Cpu",
+    badges: [
+      { text: "Python / FastAPI", colorClass: "border-cyan-800 text-cyan-300" },
+      { text: "SQLite FTS5 / RAG", colorClass: "border-indigo-800 text-indigo-300" },
+      { text: "n8n 2.49.9", colorClass: "border-purple-700 text-purple-200" },
+      { text: "Playwright / Evals", colorClass: "border-emerald-800 text-emerald-300" }
+    ],
+    links: {
+      github: "https://github.com/wellingtonspdev/BiblioFlow-Lab",
+      evidence: "https://github.com/wellingtonspdev/BiblioFlow-Lab/blob/main/docs/technical-evidence.md"
+    },
+    images: [biblioflowVisitor, biblioflowManager, biblioflow_1, biblioflow_2]
+  },
   {
     id: "vice-cut-ai",
     images: [vicePainel, viceCalendar, vice_cut_ai_1, vice_cut_ai_2],

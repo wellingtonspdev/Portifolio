@@ -64,6 +64,7 @@ Screenshots usam carregamento preguiçoso e efeitos decorativos em CSS. Assets v
 |---|---|
 | Carteirinha Digital FATEC | Segundo estágio: módulo de funcionários, backend, integração e QA (sem dados institucionais) |
 | ToolLoop | MVP local: consistência transacional, idempotência HTTP, transactional outbox e servidor MCP de consulta |
+| BiblioFlow Lab | Demo local: RAG extrativo offline (FastAPI + SQLite FTS5), n8n 2.49.9 real (2/2) e golden eval 16/16 com dados sintéticos |
 | VICE CUT AI | Roteamento de modelos via OpenRouter em um pipeline de vídeo baseado no PeakCut |
 | Smart Barber | Regra de filtragem de agendamentos e testes de regressão para a API |
 | Portfólio Profissional | React, TypeScript, Three.js, i18n, SEO e CI/CD em um produto público |

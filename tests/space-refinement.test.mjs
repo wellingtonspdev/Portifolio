@@ -5,7 +5,7 @@ import { join, resolve } from 'node:path'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const DIST = join(ROOT, 'dist')
-const SLUGS = ['carteirinha-digital', 'toolloop', 'vice-cut-ai', 'smart-barber', 'portfolio-profissional', 'reserva-laboratorios-fatec', 'wsp-finance', 'define-pilates', 'ibdn-plataforma', 'cnpq-research']
+const SLUGS = ['carteirinha-digital', 'toolloop', 'biblioflow-lab', 'vice-cut-ai', 'smart-barber', 'portfolio-profissional', 'reserva-laboratorios-fatec', 'wsp-finance', 'define-pilates', 'ibdn-plataforma', 'cnpq-research']
 const ROUTES = ['', 'en/', ...SLUGS.flatMap((s) => [`projetos/${s}/`, `en/projetos/${s}/`])]
 
 function walk(dir) {
@@ -15,8 +15,8 @@ function walk(dir) {
   })
 }
 
-test('22 prerendered routes expose title, canonical and hreflang pt-BR/en', () => {
-  assert.equal(ROUTES.length, 22)
+test('24 prerendered routes expose title, canonical and hreflang pt-BR/en', () => {
+  assert.equal(ROUTES.length, 24)
   for (const route of ROUTES) {
     const html = readFileSync(join(DIST, route, 'index.html'), 'utf8')
     assert.match(html, /<title>[^<]+<\/title>/, `${route}: title`)
@@ -26,9 +26,9 @@ test('22 prerendered routes expose title, canonical and hreflang pt-BR/en', () =
   }
 })
 
-test('sitemap lists the 22 public URLs', () => {
+test('sitemap lists the 24 public URLs', () => {
   const xml = readFileSync(join(DIST, 'sitemap.xml'), 'utf8')
-  assert.equal([...xml.matchAll(/<loc>/g)].length, 22)
+  assert.equal([...xml.matchAll(/<loc>/g)].length, 24)
 })
 
 test('space identity is preserved: WebGL chunk, IntroContext and animated background exist', () => {

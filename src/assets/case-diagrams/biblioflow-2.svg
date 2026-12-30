@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img">
+  <title>BiblioFlow Lab — Evidências e Limites / Evidence and Limits</title>
+  <desc>Resumo das evidências reproduzíveis e limites honestos do BiblioFlow Lab.</desc>
+  <rect width="960" height="540" rx="24" fill="#0c1325"/>
+  <path d="M42 65h876M42 475h876" stroke="#2d465a"/>
+  <g font-family="Arial,sans-serif">
+    <text x="42" y="50" fill="#a78bfa" font-size="18" letter-spacing="2">VERIFICAÇÃO • BIBLIOFLOW LAB</text>
+    <text x="42" y="122" fill="#fff" font-size="36" font-weight="700">Evidências &amp; Limites Honestos</text>
+    <text x="42" y="160" fill="#94aec6" font-size="19">MEASURED OFFLINE RESULTS &amp; EXPLICIT SCOPE</text>
+
+    <rect x="42" y="200" width="204" height="122" rx="18" fill="#15263b" stroke="#34d399" stroke-opacity=".8"/>
+    <text x="144" y="248" text-anchor="middle" font-size="30" font-weight="700" fill="#6ee7b7">39</text>
+    <text x="144" y="276" text-anchor="middle" font-size="15" font-weight="600" fill="#e5f6ff">pytest offline</text>
+    <text x="144" y="298" text-anchor="middle" font-size="13" fill="#94aec6">unitários + integração</text>
+
+    <rect x="266" y="200" width="204" height="122" rx="18" fill="#15263b" stroke="#4dd7e7" stroke-opacity=".8"/>
+    <text x="368" y="248" text-anchor="middle" font-size="30" font-weight="700" fill="#67e8f9">16/16</text>
+    <text x="368" y="276" text-anchor="middle" font-size="15" font-weight="600" fill="#e5f6ff">Golden Eval</text>
+    <text x="368" y="298" text-anchor="middle" font-size="13" fill="#94aec6">Recall@3 &amp; citações 100%</text>
+
+    <rect x="490" y="200" width="204" height="122" rx="18" fill="#15263b" stroke="#a78bfa" stroke-opacity=".8"/>
+    <text x="592" y="248" text-anchor="middle" font-size="30" font-weight="700" fill="#c4b5fd">2/2</text>
+    <text x="592" y="276" text-anchor="middle" font-size="15" font-weight="600" fill="#e5f6ff">n8n 2.49.9 real</text>
+    <text x="592" y="298" text-anchor="middle" font-size="13" fill="#94aec6">npm isolado, 0 skip</text>
+
+    <rect x="714" y="200" width="204" height="122" rx="18" fill="#15263b" stroke="#4dd7e7" stroke-opacity=".8"/>
+    <text x="816" y="248" text-anchor="middle" font-size="26" font-weight="700" fill="#67e8f9">1280 / 390</text>
+    <text x="816" y="276" text-anchor="middle" font-size="15" font-weight="600" fill="#e5f6ff">Playwright</text>
+    <text x="816" y="298" text-anchor="middle" font-size="13" fill="#94aec6">0 overflow / 0 errors</text>
+
+    <rect x="42" y="348" width="876" height="72" rx="14" fill="#1f1633" stroke="#a78bfa" stroke-opacity=".5"/>
+    <text x="480" y="378" text-anchor="middle" font-size="15" font-weight="600" fill="#e9d5ff">Limites explícitos: RAG extrativo offline padrão • OpenRouter mock (sem LLM live)</text>
+    <text x="480" y="402" text-anchor="middle" font-size="14" fill="#c4b5fd">Docker manifest/config validado (sem docker pull) • API demo local não hospedada • 5 Mermaid / ADR / OpenAPI</text>
+
+    <text x="42" y="454" fill="#b6c8db" font-size="16">Public repo: github.com/wellingtonspdev/BiblioFlow-Lab (commit 296ce02)</text>
+    <text x="42" y="510" fill="#8198b6" font-size="17">WELLINGTON SIQUEIRA PORTO</text>
+  </g>
+</svg>
