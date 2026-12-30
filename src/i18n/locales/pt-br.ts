@@ -113,7 +113,7 @@ export const ptBR: Locale = {
           "Documentação pública verificável: docs/architecture.md, docs/adr/0001-arquitetura-rag-local-n8n.md, docs/openapi.json, docs/technical-evidence.md e evals/reports/eval_report_offline.md."
         ],
         outcomeLabel: "Estado atual e limites honestos",
-        outcome: "API demo local não hospedada como serviço público, usando exclusivamente dados sintéticos (Biblioteca Municipal Aurora). O modo RAG padrão é extrativo offline; o adaptador OpenRouter :free está testado apenas com mocks (sem avaliação LLM live). O manifest/config Docker de n8nio/n8n:2.49.9 foi validado sem docker pull local. Não há alegação de CI remota aprovada antes da confirmação no GitHub."
+        outcome: "API demo local não hospedada como serviço público, usando exclusivamente dados sintéticos (Biblioteca Municipal Aurora). O modo RAG padrão é extrativo offline; o adaptador OpenRouter :free está testado apenas com mocks (sem avaliação LLM live). O manifest/config Docker de n8nio/n8n:2.49.9 foi validado sem docker pull local. A CI pública do GitHub passou em 30/12/2026 (run 52784041789)."
       }
     },
 
